@@ -68,3 +68,14 @@ figcaption {
 .potjie {
   width: 260px;
 }
+
+h3 {
+  margin-top: 32px;
+  color: #d8e6df;
+  font-size: 1rem;
+}
+
+/* Line the three sizes up along their bottom edges. */
+.sizes {
+  align-items: flex-end;
+}

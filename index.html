@@ -89,29 +89,87 @@
 
       <svg class="demo potjie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
         <!-- Order matters. Shapes written first are painted first, so they end up at the back. -->
+        <!-- The g element groups shapes. The id lets other SVGs on the page reuse the whole group. -->
+        <g id="potjie-art">
 
-        <!-- Fire, behind everything else. -->
-        <polygon class="flame" points="70,196 82,168 92,186 100,160 110,186 120,166 130,196" fill="#3dff8f" />
+          <!-- Fire, behind everything else. -->
+          <polygon class="flame" points="70,196 82,168 92,186 100,160 110,186 120,166 130,196" fill="#3dff8f" />
 
-        <!-- Three legs. The middle one is written last so it sits in front of the fire. -->
-        <line x1="62" y1="150" x2="46" y2="190" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
-        <line x1="138" y1="150" x2="154" y2="190" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
-        <line x1="100" y1="160" x2="100" y2="192" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
+          <!-- Three legs. The middle one is written last so it sits in front of the fire. -->
+          <line x1="62" y1="150" x2="46" y2="190" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
+          <line x1="138" y1="150" x2="154" y2="190" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
+          <line x1="100" y1="160" x2="100" y2="192" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
 
-        <!-- The two ears the handle hooks into. -->
-        <circle cx="38" cy="100" r="9" fill="#8fa39b" />
-        <circle cx="162" cy="100" r="9" fill="#8fa39b" />
+          <!-- The two ears the handle hooks into. -->
+          <circle cx="38" cy="100" r="9" fill="#8fa39b" />
+          <circle cx="162" cy="100" r="9" fill="#8fa39b" />
 
-        <!-- The round belly of the pot. -->
-        <ellipse class="belly" cx="100" cy="116" rx="64" ry="50" fill="#26343a" stroke="#8fa39b" stroke-width="4" />
+          <!-- The round belly of the pot. -->
+          <ellipse class="belly" cx="100" cy="116" rx="64" ry="50" fill="#26343a" stroke="#8fa39b" stroke-width="4" />
 
-        <!-- Rim, lid and knob, stacked upward. -->
-        <rect x="46" y="66" width="108" height="14" rx="7" fill="#8fa39b" />
-        <ellipse cx="100" cy="64" rx="46" ry="13" fill="#26343a" stroke="#8fa39b" stroke-width="4" />
-        <circle cx="100" cy="46" r="8" fill="#8fa39b" />
+          <!-- Rim, lid and knob, stacked upward. -->
+          <rect x="46" y="66" width="108" height="14" rx="7" fill="#8fa39b" />
+          <ellipse cx="100" cy="64" rx="46" ry="13" fill="#26343a" stroke="#8fa39b" stroke-width="4" />
+          <circle cx="100" cy="46" r="8" fill="#8fa39b" />
+        </g>
       </svg>
 
       <p>The fire polygon is written first, so the pot and the legs are painted in front of it. Move it to the bottom of the SVG and the flames would cover the middle leg instead.</p>
+    </section>
+
+    <section id="viewbox">
+      <h2>4. viewBox, the part that makes it scalable</h2>
+      <p>The potjie's coordinates never change. <code>viewBox="0 0 200 200"</code> says "my drawing grid is 200 by 200" and the browser stretches that grid to whatever size the SVG is given on the page.</p>
+      <p>These copies are not pasted again. Each one is a <code>use</code> element pointing at the group from section 3.</p>
+
+      <div class="gallery sizes">
+        <figure style="width: 60px">
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <use href="#potjie-art" />
+          </svg>
+          <figcaption>60px</figcaption>
+        </figure>
+        <figure style="width: 120px">
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <use href="#potjie-art" />
+          </svg>
+          <figcaption>120px</figcaption>
+        </figure>
+        <figure style="width: 240px">
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <use href="#potjie-art" />
+          </svg>
+          <figcaption>240px, same code, still sharp</figcaption>
+        </figure>
+      </div>
+
+      <h3>The four numbers</h3>
+      <p>The first two say where the top left of the window sits on the grid. The last two say how much of the grid the window shows. The page size stays 180px in all three below.</p>
+
+      <div class="gallery">
+        <figure style="width: 180px">
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <use href="#potjie-art" />
+          </svg>
+          <figcaption><code>0 0 200 200</code> the whole drawing</figcaption>
+        </figure>
+        <figure style="width: 180px">
+          <!-- A 100 by 100 window starting at 50,20. Half the grid in the same space, so everything looks twice as big. -->
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="50 20 100 100">
+            <use href="#potjie-art" />
+          </svg>
+          <figcaption><code>50 20 100 100</code> zoomed in on the lid</figcaption>
+        </figure>
+        <figure style="width: 180px">
+          <!-- A 400 by 400 window starting at -100,-100. Twice the grid in the same space, so everything looks half the size. -->
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 400 400">
+            <use href="#potjie-art" />
+          </svg>
+          <figcaption><code>-100 -100 400 400</code> zoomed out</figcaption>
+        </figure>
+      </div>
+
+      <p>In practice the viewBox is set once to fit the drawing and left alone. Sizing is done from outside, with CSS.</p>
     </section>
   </main>
 </body>
