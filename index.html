@@ -25,6 +25,63 @@
 
       <p>The rectangle fills the top half of the grid. The circle sits dead centre, so half of it overlaps the rectangle. Later shapes are painted on top of earlier ones.</p>
     </section>
+
+    <section id="basic-shapes">
+      <h2>2. The basic shapes</h2>
+      <p>Five building blocks. Each one is positioned with its own set of geometry attributes. They all share one 100 by 100 grid here so the numbers are easy to compare.</p>
+
+      <div class="gallery">
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- A line runs from (x1, y1) to (x2, y2). It is invisible until it has a stroke. -->
+            <line x1="15" y1="15" x2="85" y2="85" stroke="#3dff8f" stroke-width="6" />
+          </svg>
+          <figcaption><code>line</code> start point and end point</figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- rx rounds the corners, like border-radius. -->
+            <rect x="15" y="25" width="70" height="50" rx="10" fill="#3dff8f" />
+          </svg>
+          <figcaption><code>rect</code> top left corner, width, height</figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="35" fill="#3dff8f" />
+          </svg>
+          <figcaption><code>circle</code> centre and radius</figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- An ellipse is a circle with separate horizontal (rx) and vertical (ry) radii. -->
+            <ellipse cx="50" cy="50" rx="40" ry="22" fill="#3dff8f" />
+          </svg>
+          <figcaption><code>ellipse</code> centre and two radii</figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- A list of x,y points. The browser joins them up and closes the shape back to the first point. -->
+            <polygon
+              points="
+                50,10
+                90,40
+                75,88
+                25,88
+                10,40
+              "
+              fill="#3dff8f"
+            />
+          </svg>
+          <figcaption><code>polygon</code> a list of points</figcaption>
+        </figure>
+      </div>
+
+      <p>The y axis runs downward. Point 0,0 is the top left corner, the same as on a web page, and not the bottom left like a school graph.</p>
+    </section>
   </main>
 </body>
 </html>

@@ -42,3 +42,25 @@ code {
   width: 200px;
   outline: 1px dashed #2a4a40;
 }
+
+/* A row of small drawings that wraps on narrow screens. */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.gallery figure {
+  margin: 0;
+  width: 140px;
+}
+
+.gallery .demo {
+  width: 100%;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: #9fb3ab;
+  font-size: 0.8rem;
+}
