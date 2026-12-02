@@ -35,3 +35,10 @@ code {
 .intro {
   color: #9fb3ab;
 }
+
+/* Demo drawings. The dashed outline shows where the edge of each SVG is. */
+.demo {
+  display: block;
+  width: 200px;
+  outline: 1px dashed #2a4a40;
+}
