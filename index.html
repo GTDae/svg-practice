@@ -222,6 +222,27 @@
 
       <p>That last one is why the potjie's legs have round ends that poke past their end points. <code>stroke-linecap="round"</code> adds half the stroke width to each end.</p>
     </section>
+
+    <section id="linked">
+      <h2>6. Linked SVGs</h2>
+      <p>Everything above is <strong>inline</strong>, meaning the SVG code sits inside the HTML. The other way is to save the drawing as its own <code>.svg</code> file and <strong>link</strong> to it like any other image.</p>
+
+      <div class="gallery">
+        <figure style="width: 180px">
+          <!-- An SVG file works in an img tag exactly like a jpg or png. It needs alt text the same way. -->
+          <img class="demo" src="potjie.svg" alt="A three-legged potjie pot over a fire" width="180" height="180">
+          <figcaption>linked with <code>img</code></figcaption>
+        </figure>
+        <figure style="width: 180px">
+          <!-- This div is empty. The picture comes from background-image in style.css. -->
+          <div class="demo potjie-background"></div>
+          <figcaption>linked with CSS <code>background-image</code></figcaption>
+        </figure>
+      </div>
+
+      <p>Linked is cleaner. The HTML stays short and the browser can cache the file. The cost is that the page can no longer see inside the drawing, which the next section shows.</p>
+      <p>A standalone file must carry <code>xmlns</code>. Inside an HTML page the browser already knows it is reading SVG, so there it is optional.</p>
+    </section>
   </main>
 </body>
 </html>

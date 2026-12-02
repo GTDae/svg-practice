@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- The same potjie as on the page, saved as a file of its own. -->
+
+  <!-- Fire, behind everything else. -->
+  <polygon class="flame" points="70,196 82,168 92,186 100,160 110,186 120,166 130,196" fill="#3dff8f" />
+
+  <!-- Three legs. The middle one is written last so it sits in front of the fire. -->
+  <line x1="62" y1="150" x2="46" y2="190" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
+  <line x1="138" y1="150" x2="154" y2="190" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
+  <line x1="100" y1="160" x2="100" y2="192" stroke="#8fa39b" stroke-width="9" stroke-linecap="round" />
+
+  <!-- The two ears the handle hooks into. -->
+  <circle cx="38" cy="100" r="9" fill="#8fa39b" />
+  <circle cx="162" cy="100" r="9" fill="#8fa39b" />
+
+  <!-- The round belly of the pot. -->
+  <ellipse class="belly" cx="100" cy="116" rx="64" ry="50" fill="#26343a" stroke="#8fa39b" stroke-width="4" />
+
+  <!-- Rim, lid and knob, stacked upward. -->
+  <rect x="46" y="66" width="108" height="14" rx="7" fill="#8fa39b" />
+  <ellipse cx="100" cy="64" rx="46" ry="13" fill="#26343a" stroke="#8fa39b" stroke-width="4" />
+  <circle cx="100" cy="46" r="8" fill="#8fa39b" />
+</svg>

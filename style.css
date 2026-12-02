@@ -79,3 +79,11 @@ h3 {
 .sizes {
   align-items: flex-end;
 }
+
+/* An SVG file used as a CSS background, tiled small to show it works as a pattern too. */
+.potjie-background {
+  width: 180px;
+  height: 180px;
+  background-image: url("./potjie.svg");
+  background-size: 60px 60px;
+}
