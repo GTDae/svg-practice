@@ -87,3 +87,46 @@ h3 {
   background-image: url("./potjie.svg");
   background-size: 60px 60px;
 }
+
+/* fill is an SVG attribute that is also a CSS property.
+   A CSS rule beats the fill="..." attribute written on the shape itself. */
+.flame {
+  transition: fill 300ms;
+}
+
+.flame.out {
+  fill: #2f3d3a;
+}
+
+.steam {
+  fill: none;
+  stroke: #d8e6df;
+  stroke-width: 2;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #3dff8f;
+  background: transparent;
+  color: #3dff8f;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3dff8f;
+  color: #060a0c;
+}
+
+button:disabled {
+  border-color: #2a4a40;
+  background: transparent;
+  color: #5f736c;
+  cursor: not-allowed;
+}

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SVG practice</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <main>
@@ -242,6 +243,32 @@
 
       <p>Linked is cleaner. The HTML stays short and the browser can cache the file. The cost is that the page can no longer see inside the drawing, which the next section shows.</p>
       <p>A standalone file must carry <code>xmlns</code>. Inside an HTML page the browser already knows it is reading SVG, so there it is optional.</p>
+    </section>
+
+    <section id="css-and-js">
+      <h2>7. What inline unlocks: CSS and JavaScript</h2>
+      <p>The shapes of an inline SVG are real elements in the DOM, the same as a <code>div</code> or a <code>p</code>. So the page's CSS can style them and its JavaScript can change them. A linked file is sealed. The page sees one image and nothing inside it.</p>
+
+      <div class="gallery">
+        <figure style="width: 220px">
+          <svg class="demo" id="live-potjie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+            <use href="#potjie-art" />
+            <!-- script.js adds steam circles here. -->
+          </svg>
+          <figcaption>inline</figcaption>
+        </figure>
+        <figure style="width: 220px">
+          <img class="demo" src="potjie.svg" alt="The same potjie, linked as a file" width="220" height="220">
+          <figcaption>linked</figcaption>
+        </figure>
+      </div>
+
+      <p class="controls">
+        <button type="button" id="fire-button">Put the fire out</button>
+        <button type="button" id="steam-button">Add steam</button>
+      </p>
+
+      <p>Putting the fire out changes every inline potjie on this page, because they are all the one group from section 3. The linked copies keep burning.</p>
     </section>
   </main>
 </body>
