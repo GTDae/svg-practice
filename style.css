@@ -130,3 +130,11 @@ button:disabled {
   color: #5f736c;
   cursor: not-allowed;
 }
+
+img.demo {
+  height: auto;
+}
+
+li {
+  margin-bottom: 8px;
+}

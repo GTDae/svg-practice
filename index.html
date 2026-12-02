@@ -270,6 +270,33 @@
 
       <p>Putting the fire out changes every inline potjie on this page, because they are all the one group from section 3. The linked copies keep burning.</p>
     </section>
+
+    <section id="real-logo">
+      <h2>8. Reading a real one: the GTHD lockup</h2>
+      <p>The lesson says you will rarely write an SVG from scratch, but you will often open one to adjust it. So here is a real file, the GTHD logo, read with what the sections above covered.</p>
+
+      <div class="gallery sizes">
+        <figure style="width: 120px">
+          <img class="demo" src="gthd-lockup-primary.svg" alt="GTHD Digital and Creative Services" width="120">
+          <figcaption>120px</figcaption>
+        </figure>
+        <figure style="width: 420px">
+          <img class="demo" src="gthd-lockup-primary.svg" alt="GTHD Digital and Creative Services" width="420">
+          <figcaption>420px, one file, 40 lines of text</figcaption>
+        </figure>
+      </div>
+
+      <ul>
+        <li><code>xmlns</code> is on the first line, as a standalone file needs.</li>
+        <li><code>viewBox="-40 -40 980 515.7"</code> starts at minus 40 on both axes. That leaves 40 units of empty grid on every side, which gives the logo breathing room wherever it is placed.</li>
+        <li>The frame is one <code>polygon</code> with five points, <code>fill="none"</code> and a green <code>stroke</code>. Five points and not four because the bottom right corner is cut off at an angle.</li>
+        <li>The corner flag is a second <code>polygon</code> with three points, a filled triangle.</li>
+        <li>The letters are not text. Each one is a <code>path</code>, an outline traced with drawing commands, so the logo looks the same on a machine that has never heard of the font.</li>
+        <li><code>g</code> groups the letters, the same element that wraps the potjie. Its <code>transform</code> attribute moves and scales the whole group at once.</li>
+      </ul>
+
+      <p>It is linked with <code>img</code> and not inlined, which is the lesson's own advice. Nothing on this page needs to reach inside it.</p>
+    </section>
   </main>
 </body>
 </html>
