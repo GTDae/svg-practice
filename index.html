@@ -171,6 +171,57 @@
 
       <p>In practice the viewBox is set once to fit the drawing and left alone. Sizing is done from outside, with CSS.</p>
     </section>
+
+    <section id="fill-and-stroke">
+      <h2>5. Fill and stroke</h2>
+      <p>A shape can be filled in, outlined, or both. <code>fill</code> is the inside. <code>stroke</code> is the outline, and it has more options than a CSS border.</p>
+
+      <div class="gallery">
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="32" fill="#3dff8f" />
+          </svg>
+          <figcaption>fill only</figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- fill="none" matters. Leave fill off and the circle is filled black by default. -->
+            <circle cx="50" cy="50" r="32" fill="none" stroke="#3dff8f" stroke-width="8" />
+          </svg>
+          <figcaption>stroke only, <code>fill="none"</code></figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- 14 units of dash, then a gap, repeated around the circle. -->
+            <!-- The circle's edge is about 201 units long (2 x pi x 32). A gap of 8.34 makes each repeat 22.34, which fits exactly 9 times, so there is no odd dash where the ends meet. -->
+            <circle cx="50" cy="50" r="32" fill="none" stroke="#3dff8f" stroke-width="8" stroke-dasharray="14 8.34" />
+          </svg>
+          <figcaption><code>stroke-dasharray="14 8.34"</code> dashes</figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- A dash of length 0 with round caps leaves only the caps, which gives dots. -->
+            <!-- 201 divided by 15 dots is 13.4. -->
+            <circle cx="50" cy="50" r="32" fill="none" stroke="#3dff8f" stroke-width="8" stroke-dasharray="0 13.4" stroke-linecap="round" />
+          </svg>
+          <figcaption><code>"0 13.4"</code> with round caps gives dots</figcaption>
+        </figure>
+
+        <figure>
+          <svg class="demo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <!-- The thin white ring is the circle's true edge. The thick stroke sits half inside it and half outside. -->
+            <circle cx="50" cy="50" r="32" fill="none" stroke="#3dff8f" stroke-width="20" />
+            <circle cx="50" cy="50" r="32" fill="none" stroke="#ffffff" stroke-width="1" />
+          </svg>
+          <figcaption>a stroke is centred on the edge</figcaption>
+        </figure>
+      </div>
+
+      <p>That last one is why the potjie's legs have round ends that poke past their end points. <code>stroke-linecap="round"</code> adds half the stroke width to each end.</p>
+    </section>
   </main>
 </body>
 </html>
